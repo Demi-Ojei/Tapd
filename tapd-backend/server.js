@@ -261,6 +261,15 @@ async function issueToken({ room_id, reservation_id, expires_in_hours, actorIp }
 
 const wrap = fn => (req, res, next) => fn(req, res, next).catch(next);
 
+// tapd-web v2 ── Hotel dashboard, guest portal, and endpoint lockdown (added by the Tapd website update)
+{
+  const tapdDeps = { db, dbRun, dbGet, dbAll, generateRawToken, hashToken, config: { SERVER, SECURITY } };
+  const tapdGuest = require("./guest")(app, tapdDeps);
+  const tapdAdmin = require("./admin")(app, { ...tapdDeps, linkReservation: tapdGuest.linkReservation });
+  require("./guard")(app, tapdDeps, tapdAdmin);
+}
+
+
 // ═══════════════════════════════════════════════════════════════════════════════
 // HOTELS
 // ═══════════════════════════════════════════════════════════════════════════════

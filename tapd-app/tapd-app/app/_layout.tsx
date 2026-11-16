@@ -1,21 +1,27 @@
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
+import { ThemeProvider, useTheme } from "../lib/theme";
 
-export default function RootLayout() {
+function Shell() {
+  const { mode, colors } = useTheme();
   return (
     <>
-      <StatusBar style="light" />
+      <StatusBar style={mode === "dark" ? "light" : "dark"} />
       <Stack
         screenOptions={{
           headerShown: false,
-          contentStyle: { backgroundColor: "#080C14" },
+          contentStyle: { backgroundColor: colors.bg },
           animation: "slide_from_right",
         }}
-      >
-        <Stack.Screen name="index" />
-        <Stack.Screen name="(guest)" />
-        <Stack.Screen name="(admin)" />
-      </Stack>
+      />
     </>
+  );
+}
+
+export default function RootLayout() {
+  return (
+    <ThemeProvider>
+      <Shell />
+    </ThemeProvider>
   );
 }

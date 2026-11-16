@@ -13,7 +13,9 @@
       "resizeMode": "contain",
       "backgroundColor": "#080C14"
     },
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "web": {
       "bundler": "metro",
       "output": "single",
@@ -33,9 +35,10 @@
     },
     "plugins": [
       "expo-router",
-      "expo-secure-store"
+      "expo-secure-store",
+      "expo-asset",
+      "expo-status-bar"
     ],
-    "newArchEnabled": false,
     "extra": {
       "router": {
         "origin": false

@@ -1,12 +1,11 @@
 # ─────────────────────────────────────────────────────────────
-#  TAPD — Netlify Configuration
-#  Place this file in the same folder as index.html
+#  TAPD website: Netlify settings
+#  Put this file next to index.html
 # ─────────────────────────────────────────────────────────────
-
 [build]
   publish = "."
 
-# ── Security headers ──────────────────────────────────────────
+# Security headers on every page
 [[headers]]
   for = "/*"
   [headers.values]
@@ -15,20 +14,30 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://cdn.emailjs.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.emailjs.com; frame-ancestors 'none';"
+    # connect-src lists where the pages may talk to:
+    #   api.emailjs.com  = the contact form
+    #   http://localhost:3000 = your local Tapd server while you test
+    # When the Tapd backend is hosted, ADD its address here (for example https://api.yourdomain.com)
+    # and remove the localhost entry.
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.emailjs.com http://localhost:3000; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
 
-# ── Cache control ─────────────────────────────────────────────
 [[headers]]
-  for = "*.html"
+  for = "/*.html"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
 
 [[headers]]
-  for = "*.css"
+  for = "/assets/*"
   [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
+    Cache-Control = "public, max-age=300"
 
-[[headers]]
-  for = "*.js"
-  [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
+# Friendly addresses
+[[redirects]]
+  from = "/guest"
+  to = "/guest.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin"
+  to = "/admin.html"
+  status = 200

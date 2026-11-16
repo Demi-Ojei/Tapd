@@ -1,0 +1,10 @@
+demo-tokens.json
+*.db
+*.bak
+tapd.secret
+.env
+
+node_modules/
+*.db-shm
+*.db-wal
+.DS_Store

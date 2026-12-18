@@ -153,10 +153,11 @@ function eventRow(e, flash) {
   let line;
   if (e.result === "info") line = cap(e.text) + (e.by ? ` · by ${e.by}` : "");
   else line = `${who(e.who) || "Unknown key"} ${e.text}`;
+  const label = e.result === "granted" ? "Granted" : e.result === "denied" ? "Denied" : "Admin";
   return h("div", { class: "ev " + e.result + (flash ? " flash" : ""), "data-event": e.id },
-    h("span", { class: "dot" }),
-    h("div", { class: "txt" }, e.room ? h("span", { class: "room" }, "Room " + e.room) : null, line),
-    h("time", { title: new Date(e.at).toLocaleString() }, whenShort(e.at)));
+    h("time", { title: new Date(e.at).toLocaleString() }, whenShort(e.at)),
+    h("span", { class: "badge" }, label),
+    h("div", { class: "txt" }, e.room ? h("span", { class: "room" }, "Room " + e.room) : null, line));
 }
 function pageTop(title, ...actions) {
   return h("div", { class: "top" }, h("h1", null, title), h("div", { style: "display:flex;gap:10px;align-items:center;flex-wrap:wrap" }, actions));
@@ -404,7 +405,7 @@ async function viewActivity() {
   } }, "Load older");
   return h("div", null, pageTop("Activity", livePill()),
     h("div", { class: "chips" }, chip("all", "Everything"), chip("doors", "Doors only")),
-    h("div", { class: "panel" }, list, events.length >= 100 ? more : null));
+    h("div", { class: "panel logpanel" }, h("div", { class: "log-head" }, h("span", null, "Time"), h("span", null, "Result"), h("span", null, "Event")), list, events.length >= 100 ? more : null));
 }
 
 async function viewStays() {

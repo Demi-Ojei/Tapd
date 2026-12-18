@@ -3,54 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tapd · Access made easy</title>
+<title>Tapd · Digital Hotel Access</title>
+<link rel="icon" type="image/png" href="assets/tapd-favicon.png">
 <meta name="description" content="Tapd is a digital hotel key platform for independent and boutique hotels. Keys live in the guest's phone, with Apple Wallet and Google Wallet support.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/tapd.css">
-<link rel="stylesheet" href="assets/site.css">
-<style>
-/* Testimonials section. Self-contained so it can be dropped into any copy of the site.
-   To add another testimonial, copy one <figure class="quote"> block in index.html. */
-#testimonials{border-bottom:1px solid var(--border)}
-.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin-top:44px}
-.quote{position:relative;margin:0;background:var(--card);border:1px solid var(--border);border-radius:24px;padding:40px 38px 34px;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between;gap:28px}
-.quote:only-child{grid-column:1/-1;max-width:820px}
-.quote::before{content:"\201C";position:absolute;top:6px;left:28px;font-family:var(--serif);font-size:96px;line-height:1;color:var(--gold);opacity:.9}
-.quote blockquote{margin:0;padding-top:26px;font-family:var(--serif);font-size:clamp(26px,3.2vw,36px);line-height:1.25;font-weight:500;font-style:italic;color:var(--fg)}
-.quote figcaption{display:flex;align-items:center;gap:14px;font-size:14px;color:var(--muted)}
-.quote figcaption::before{content:"";flex:none;width:28px;height:1px;background:var(--accent)}
-.quote figcaption b{display:block;color:var(--fg);font-weight:600;font-size:15px}
-.quotes-note{margin-top:22px;font-size:13px;color:var(--muted)}
-@media(max-width:960px){.quote{padding:36px 24px 28px}.quote::before{left:20px}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
 <script src="assets/theme-init.js"></script>
 </head>
 <body>
 <header class="site-header">
   <div class="container nav-row">
-    <a class="brand" href="#top" aria-label="Tapd home"><span class="wordmark">Tapd</span><span class="tag">Access made easy</span></a>
+    <a class="brand" href="#top" aria-label="Tapd home">
+      <img class="brand-logo" src="assets/tapd-logo.png" width="32" height="32" alt=""><span class="wordmark">Tapd</span>
+      <span class="tag">Access made easy</span>
+    </a>
     <nav class="nav-links" aria-label="Main">
-      <a class="link-plain" href="#how-it-works">How it works</a>
-      <a class="link-plain" href="#features">Features</a>
-      <a class="link-plain" href="#why-tapd">Why Tapd</a>
-      <a class="link-plain" href="#testimonials">Testimonials</a>
+      <a href="#how-it-works">Guest journey</a>
+      <a href="#why-tapd">Why Tapd</a>
+      <a href="#features">Platform</a>
+      <a href="#testimonials">Feedback</a>
     </nav>
     <div class="nav-right">
-      <div id="theme-slot"></div>
-      <a class="link-plain hide-sm" style="display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:var(--muted);text-decoration:none;font-size:14px;font-weight:500" href="guest.html">Guest login</a>
-      <a class="link-plain hide-sm" style="display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:var(--muted);text-decoration:none;font-size:14px;font-weight:500" href="admin.html">Hotel login</a>
-      <a class="btn primary hide-sm" href="#contact">Contact Sales</a>
-      <button class="menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><span></span></button>
+      <div id="theme-slot" class="hide-sm"></div>
+      <a class="nav-portal hide-sm" href="guest.html">Guest login</a>
+      <a class="nav-portal hide-sm" href="admin.html">Hotel login</a>
+      <a class="btn btn-solid btn-sm hide-sm" href="#contact">Contact Sales</a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
   </div>
   <div class="mobile-menu" id="mobile-menu">
     <div class="container">
-      <a href="#how-it-works">How it works</a>
-      <a href="#features">Features</a>
+      <a href="#how-it-works">Guest journey</a>
       <a href="#why-tapd">Why Tapd</a>
-      <a href="#testimonials">Testimonials</a>
+      <a href="#features">Platform</a>
+      <a href="#testimonials">Feedback</a>
       <a href="guest.html">Guest login</a>
       <a href="admin.html">Hotel login</a>
       <a href="#contact">Contact Sales</a>
@@ -59,145 +49,373 @@
 </header>
 
 <main id="top">
-<section class="hero" id="hero">
-  <div class="container hero-grid">
-    <div>
-      <p class="eyebrow">The future of hotel access</p>
-      <h1>Your room key<br>lives in your phone.<br><em>Not in your wallet.</em></h1>
-      <p class="lead">Tapd gives boutique hotels a digital key platform that works with Apple Wallet and Google Wallet. Guests check in and walk straight to their room. No cards. No desk queues. No demagnetised plastic.</p>
-      <div class="cta-row">
-        <a class="btn primary" href="#contact">Book a demo</a>
-        <a class="btn" href="#how-it-works">See how it works</a>
+  <!-- ═══ HERO: ARCHITECTURAL CORRIDOR & SCROLL-DRIVEN 3D DOOR ═══ -->
+  <section class="door-track" id="door-track" aria-label="Interactive door unlock sequence">
+    <div class="door-sticky">
+      <div class="threshold" id="threshold" aria-hidden="true"></div>
+      <div class="hero-split">
+        <div class="hero-left">
+          <div class="hero-main-copy">
+            <div class="kicker">Apple Wallet &amp; Google Wallet</div>
+            <h1 class="hero-headline">Your room key lives in your phone. Not in your wallet.</h1>
+            <p class="hero-lead">Digital room keys for boutique hotels. Guests verify once on the web and walk straight to their door—no app download, no desk queues, no demagnetised plastic.</p>
+            <div class="hero-ctas">
+              <a class="btn btn-solid" href="#contact">Book a demo</a>
+            </div>
+          </div>
+
+          <div class="scroll-cue" aria-hidden="true">
+            <span>Scroll</span>
+            <div class="scroll-track-line"><div class="scroll-track-fill" id="scroll-track-fill"></div></div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="corridor-stage" id="corridor-stage" role="img" aria-label="Sunlit plaster hotel corridor showing fluted walnut Suite 101 door, wall NFC reader, and phone unlocking on scroll.">
+            <div class="wall-sconce"></div>
+            <div class="corridor-baseboard"></div>
+            <div class="corridor-floor"></div>
+            <div class="sunlight-spill" id="sunlight-spill"></div>
+
+            <!-- Tall Architectural Doorway + Sunlit Suite + Fluted Walnut Door -->
+            <div class="doorway-aperture">
+              <div class="door-casing"></div>
+
+              <div class="suite-room">
+                <div class="suite-sunbeam"></div>
+                <div class="suite-pendant"></div>
+                <div class="suite-bench"></div>
+                <div class="suite-oak-floor"></div>
+              </div>
+
+              <div class="door-leaf" id="door-leaf">
+                <div class="door-stile-frame"></div>
+                <div class="door-plaque">101</div>
+                <div class="latch-bolt" id="latch-bolt"></div>
+                <div class="mortise-plate">
+                  <div class="door-lever" id="door-lever"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- RF Field Ripples -->
+            <div class="rf-pulse" aria-hidden="true">
+              <div class="rf-ring rf-ring-1" id="rf-ring-1"></div>
+              <div class="rf-ring rf-ring-2" id="rf-ring-2"></div>
+            </div>
+
+            <!-- Matte-Glass Wall NFC Reader -->
+            <div class="wall-reader">
+              <div class="wall-reader-face">
+                <svg class="reader-nfc-mark" id="reader-nfc-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                  <path d="M8.5 14.5a4 4 0 0 1 0-5"/>
+                  <path d="M11.5 17a7.5 7.5 0 0 1 0-10"/>
+                  <path d="M14.5 19.5a11 11 0 0 1 0-15"/>
+                </svg>
+                <div class="reader-led-bar" id="reader-led-bar"></div>
+              </div>
+            </div>
+
+            <!-- Titanium Phone with Digital Key -->
+            <div class="phone-unit" id="phone-unit">
+              <div class="phone-screen">
+                <div class="phone-island"></div>
+                <div class="wallet-pass">
+                  <div class="wallet-pass-top">
+                    <span class="wallet-brand"><img class="wallet-logo" src="assets/tapd-logo.png" alt="">TAPD</span>
+                    <span class="wallet-hotel">Boutique Hotel</span>
+                  </div>
+                  <div class="wallet-room">Room 101</div>
+                  <div class="wallet-dates">Sep 1 – Sep 5</div>
+                </div>
+
+                <div class="phone-nfc-status">
+                  <div class="phone-nfc-ring" id="phone-nfc-ring">
+                    <svg id="phone-icon-wave" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                      <path d="M8.5 14.5a4 4 0 0 1 0-5"/>
+                      <path d="M12 17a7.5 7.5 0 0 1 0-10"/>
+                      <path d="M15.5 19.5a11 11 0 0 1 0-15"/>
+                    </svg>
+                    <svg id="phone-icon-check" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M5 13l4 4L19 7"/>
+                    </svg>
+                  </div>
+                  <span class="phone-nfc-label" id="phone-nfc-label">Hold near reader</span>
+                </div>
+                <div class="phone-home-bar"></div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <p class="hero-note">Built for independent hoteliers</p>
     </div>
-    <div class="demo-frame">
-      <svg id="demo-scene" viewBox="0 0 400 460" fill="none" xmlns="http://www.w3.org/2000/svg" class="demo-svg" role="img" aria-label="iPhone showing a Tapd digital room key held to a hotel door scanner. The scanner glows gold, the lock opens, and the door swings open."> <defs> <radialGradient id="scannerGlow"       cx="50%" cy="50%" r="50%"><stop offset="0%"  stop-color="#C9A96E" stop-opacity="0.55"/><stop offset="100%" stop-color="#C9A96E" stop-opacity="0"/></radialGradient> <radialGradient id="scannerGlowBright" cx="50%" cy="50%" r="50%"><stop offset="0%"  stop-color="#DEC28A" stop-opacity="1"/><stop offset="50%" stop-color="#C9A96E" stop-opacity="0.5"/><stop offset="100%" stop-color="#C9A96E" stop-opacity="0"/></radialGradient> <radialGradient id="doorLightGrad"     cx="0%"  cy="50%" r="100%"><stop offset="0%"  stop-color="#C9A96E" stop-opacity="0.2"/><stop offset="100%" stop-color="#C9A96E" stop-opacity="0"/></radialGradient> <linearGradient id="doorSurface"  x1="0" y1="0" x2="1" y2="1"><stop offset="0%"  stop-color="#0F1828"/><stop offset="100%" stop-color="#0A1018"/></linearGradient> <linearGradient id="phoneSurface" x1="0" y1="0" x2="0" y2="1"><stop offset="0%"  stop-color="#1E2C42"/><stop offset="100%" stop-color="#0D1525"/></linearGradient> <linearGradient id="phoneScreen"  x1="0" y1="0" x2="0" y2="1"><stop offset="0%"  stop-color="#0A1220"/><stop offset="100%" stop-color="#060E1A"/></linearGradient> <linearGradient id="cardBg"       x1="0" y1="0" x2="1" y2="1"><stop offset="0%"  stop-color="#1E3050"/><stop offset="100%" stop-color="#0F1E34"/></linearGradient> <filter id="glow14"><feGaussianBlur stdDeviation="14"/></filter> <clipPath id="screenClip"><rect x="82" y="28" width="152" height="310" rx="12"/></clipPath> </defs> <!-- ═══ DOOR FRAME (static — stays put) ═══ --> <rect x="215" y="0" width="10" height="460" fill="#070B12"/> <!-- ═══ DOOR PANEL (animates open) ═══ --> <g id="door-panel"> <!-- Light behind door — revealed as door opens --> <rect x="215" y="0" width="185" height="460" fill="url(#doorLightGrad)" id="door-light" opacity="0"/> <!-- Door surface --> <rect x="218" y="0" width="182" height="460" fill="url(#doorSurface)" stroke="#1A2744" stroke-width="0.5"/> <!-- Panel insets --> <rect x="232" y="20"  width="154" height="178" rx="3" fill="none" stroke="#1A2744" stroke-width="0.75" opacity="0.5"/> <rect x="232" y="212" width="154" height="178" rx="3" fill="none" stroke="#1A2744" stroke-width="0.75" opacity="0.5"/> <rect x="232" y="404" width="154" height="40"  rx="3" fill="none" stroke="#1A2744" stroke-width="0.5"  opacity="0.35"/> <!-- Room number --> <rect x="278" y="30" width="56" height="24" rx="3" fill="#111D30"/> <text x="306" y="47" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="#C9A96E" font-weight="500">101</text> <!-- Door handle --> <rect x="220" y="216" width="8"  height="24" rx="4" fill="#1A2744" stroke="#243558" stroke-width="0.5"/> <rect x="218" y="228" width="12" height="8"  rx="4" fill="#243558"/> </g> <!-- ═══ SCANNER — mounted on door edge ═══ --> <rect x="204" y="128" width="46" height="92" rx="7" fill="#0A1420" stroke="#243558" stroke-width="1.5"/> <rect x="210" y="135" width="34" height="78" rx="4" fill="#0C1828" stroke="#1A2744" stroke-width="0.75"/> <!-- Tap zone --> <circle cx="227" cy="163" r="14" fill="#0D1828" stroke="#1A2744" stroke-width="1"/> <circle cx="227" cy="163" r="8"  fill="none" stroke="#1A2744" stroke-width="0.5" opacity="0.6"/> <!-- NFC marks in zone --> <path d="M222 160 Q227 156 232 160" stroke="#243558" stroke-width="1.1" fill="none" stroke-linecap="round"/> <path d="M220 163 Q227 157 234 163" stroke="#243558" stroke-width="0.9" fill="none" stroke-linecap="round"/> <path d="M218 166 Q227 158 236 166" stroke="#243558" stroke-width="0.7" fill="none" stroke-linecap="round"/> <!-- Idle pulse --> <circle id="scanner-idle-glow" cx="227" cy="163" r="20" fill="url(#scannerGlow)" opacity="0.45" class="pulse-ring-outer"/> <!-- Active layers --> <circle id="scanner-active-glow" cx="227" cy="163" r="26" fill="url(#scannerGlowBright)" opacity="0" style="transition:opacity 0.35s ease"/> <circle id="scanner-ring-1"      cx="227" cy="163" r="18" fill="none" stroke="#C9A96E" stroke-width="1.2" opacity="0" style="transition:opacity 0.35s ease"/> <circle id="scanner-ring-2"      cx="227" cy="163" r="28" fill="none" stroke="#C9A96E" stroke-width="0.6" opacity="0" style="transition:opacity 0.35s ease"/> <circle id="scanner-bloom"       cx="227" cy="163" r="40" fill="#C9A96E" opacity="0" filter="url(#glow14)" style="transition:opacity 0.4s ease"/> <!-- Status LED --> <circle id="status-led"      cx="227" cy="196" r="4"  fill="#1A2744" stroke="#243558" stroke-width="0.5"/> <circle id="status-led-glow" cx="227" cy="196" r="7"  fill="#1A2744" opacity="0.5" style="transition:fill 0.4s ease"/> <!-- Lock shackle --> <g id="lock-shackle" style="transform-origin:227px 134px"> <path d="M218 142 L218 134 Q218 124 227 124 Q236 124 236 134 L236 142" stroke="#C9A96E" stroke-width="2.5" fill="none" stroke-linecap="round"/> </g> <!-- Lock body --> <rect x="215" y="139" width="24" height="20" rx="3.5" fill="#1A2744" stroke="#C9A96E" stroke-width="1"/> <circle cx="227" cy="148" r="4.5" fill="#C9A96E" opacity="0.8"/> <rect x="225.8" y="148" width="2.5" height="5" rx="1" fill="#080C14"/> <!-- ═══ PHONE — clean, floating left of door ═══ --> <g id="phone-group"> <!-- Shadow --> <rect x="26" y="58" width="152" height="310" rx="20" fill="rgba(0,0,0,0.4)" transform="translate(5,6)"/> <!-- Chassis --> <rect x="22" y="52" width="152" height="310" rx="20" fill="url(#phoneSurface)" stroke="#2E4060" stroke-width="1.5"/> <!-- Screen --> <rect x="28" y="58" width="140" height="298" rx="16" fill="url(#phoneScreen)" clip-path="url(#screenClip)"/> <!-- Status bar --> <text x="36"  y="76" font-family="DM Sans,sans-serif" font-size="9" fill="#E8E2D9" opacity="0.45">9:41</text> <rect x="136" y="70" width="18" height="7" rx="2" fill="none" stroke="#E8E2D9" stroke-width="0.7" opacity="0.35"/> <rect x="137" y="71" width="12" height="5" rx="1" fill="#E8E2D9" opacity="0.3"/> <!-- Dynamic island --> <rect x="68" y="60" width="40" height="10" rx="5" fill="#080C14"/> <circle cx="100" cy="65" r="2.5" fill="#0D1525"/> <!-- ── WALLET CARD — large, uncluttered ── --> <rect x="32"  y="86" width="128" height="86" rx="12" fill="url(#cardBg)"/> <rect x="32"  y="86" width="128" height="86" rx="12" fill="none" stroke="#C9A96E" stroke-width="0.8" opacity="0.45"/> <!-- Subtle shine --> <rect x="32"  y="86" width="128" height="42" rx="12" fill="rgba(255,255,255,0.03)"/> <!-- Chip --> <rect x="42" y="96" width="26" height="20" rx="3" fill="#C9A96E" opacity="0.18"/> <rect x="44" y="98" width="22" height="16" rx="2" fill="none" stroke="#C9A96E" stroke-width="0.6" opacity="0.5"/> <line x1="44" y1="102" x2="66" y2="102" stroke="#C9A96E" stroke-width="0.5" opacity="0.4"/> <line x1="44" y1="106" x2="66" y2="106" stroke="#C9A96E" stroke-width="0.5" opacity="0.4"/> <line x1="44" y1="110" x2="66" y2="110" stroke="#C9A96E" stroke-width="0.5" opacity="0.4"/> <!-- TAPD + subtitle --> <text x="80"  y="103" font-family="DM Sans,sans-serif" font-size="9"   fill="#C9A96E" font-weight="500" letter-spacing="2.5">TAPD</text> <text x="80"  y="116" font-family="DM Sans,sans-serif" font-size="7.5" fill="#E8E2D9" opacity="0.5">Digital Room Key</text> <!-- Room number — dominant, easy to read --> <text x="42"  y="152" font-family="Cormorant Garant,Georgia,serif" font-size="22" fill="#E8E2D9" font-weight="300">Room 101</text> <!-- Date line — one clean row --> <text x="42"  y="165" font-family="DM Sans,sans-serif" font-size="7.5" fill="#A09890">Sep 1 – Sep 5, 2025</text> <!-- Reader prompt bar --> <rect x="32"  y="182" width="128" height="26" rx="7" fill="#1A2744"/> <text x="96"  y="199" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8.5" fill="#C9A96E" letter-spacing="1.2">HOLD NEAR READER</text> <!-- NFC waves — shown on demo trigger --> <g id="nfc-waves" style="opacity:0;transition:opacity 0.4s ease"> <path d="M168 190 Q177 200 168 210" stroke="#C9A96E" stroke-width="1.8" fill="none" stroke-linecap="round"/> <path d="M172 185 Q184 200 172 215" stroke="#C9A96E" stroke-width="1.3" fill="none" stroke-linecap="round"/> <path d="M176 180 Q191 200 176 220" stroke="#C9A96E" stroke-width="0.9" fill="none" stroke-linecap="round"/> </g> <!-- Granted checkmark — shown after unlock --> <g id="granted-check" style="opacity:0;transition:opacity 0.5s ease"> <circle cx="96" cy="260" r="22" fill="#C9A96E" opacity="0.1"/> <circle cx="96" cy="260" r="15" fill="none" stroke="#C9A96E" stroke-width="1.5"/> <path d="M88 260 L94 267 L105 252" stroke="#C9A96E" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/> </g> <!-- Home indicator --> <rect x="72" y="344" width="44" height="4" rx="2" fill="#1A2744" opacity="0.7"/> <!-- Side buttons --> <rect x="20"  y="120" width="3" height="28" rx="1.5" fill="#1A2744"/> <rect x="20"  y="154" width="3" height="38" rx="1.5" fill="#1A2744"/> <rect x="171" y="132" width="3" height="30" rx="1.5" fill="#1A2744"/> </g> </svg>
-      <button class="btn" id="demo-unlock-btn" type="button">Tap to demo</button>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section class="section alt" id="how-it-works">
-  <div class="container">
-    <p class="eyebrow">The guest journey</p>
-    <h2 class="big">Book. Show up.<br><em>Walk straight in.</em></h2>
-    <div class="steps">
-      <div class="step"><div class="no">1</div><h3>You book a room</h3><p>The second your reservation is confirmed, Tapd gets notified automatically by the hotel's booking system. No extra steps needed from you or the hotel.</p></div>
-      <div class="step"><div class="no">2</div><h3>Your key arrives</h3><p>Sign in to Tapd on the web and verify your ID once. When the hotel approves you, your key appears the moment check-in opens, and you can add it to Apple Wallet or Google Wallet. No app to download.</p></div>
-      <div class="step"><div class="no">3</div><h3>Tap and you're in</h3><p>Hold your phone near the door. That's it. Tapd checks the key in under a second and the lock opens. When you check out, the key disappears on its own.</p></div>
-    </div>
-  </div>
-</section>
+  <!-- ═══ GUEST JOURNEY LEDGER ═══ -->
+  <section class="section plaster" id="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="kicker">The guest journey</div>
+          <h2 class="section-title">Book, verify once, and walk straight to your room.</h2>
+        </div>
+        <p class="section-copy">No native app to force on arriving guests. Everything runs cleanly through the web portal and native Apple or Google Wallet passes.</p>
+      </div>
 
-<section class="section" id="why-tapd">
-  <div class="container why-grid">
-    <div>
-      <div class="oldcard" aria-hidden="true"><div class="hotel">Hotel<br>Grand</div><div class="demag">Demagnetised</div><div class="stripe"></div><div class="strip-label">MAGNETIC STRIPE</div><div class="stamp">ACCESS DENIED</div></div>
-      <p class="caption">The old way</p>
-    </div>
-    <div>
-      <p class="eyebrow">Why boutique hotels switch</p>
-      <h2 class="big">The card that stops working<br><em>the moment it meets your phone.</em></h2>
-      <div class="why-list">
-        <div class="why-item"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg></div><div><h4>Your phone kills the key card</h4><p>Put a hotel key card in the same pocket as your phone and the magnetic stripe wipes itself. Guests end up back at the front desk for a new one. That's lost time for everyone.</p></div></div>
-        <div class="why-item"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div><div><h4>No more 2am lockouts</h4><p>A dead card at midnight means a panicked guest and a late-night phone call. With Tapd the key lives on their phone, the one thing they never leave in the room, and it stays active until check-out.</p></div></div>
-        <div class="why-item"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C5 10 10 5 19 5c0 9-5 14-14 14zM5 19l7-7"/></svg></div><div><h4>No plastic. Full stop.</h4><p>Every digital key means one less plastic card thrown away. At typical occupancy, a 20-room hotel can go through around 5,000 cards a year. Tapd brings that to zero.</p></div></div>
+      <div class="ledger-columns">
+        <div class="ledger-col">
+          <span class="ledger-big-num">01</span>
+          <h3>You book a room</h3>
+          <p>The second your reservation is confirmed, Tapd is notified automatically by your PMS. Zero manual entry needed from the front desk.</p>
+        </div>
+        <div class="ledger-col">
+          <span class="ledger-big-num">02</span>
+          <h3>Your key arrives</h3>
+          <p>Sign in to Tapd on the web and verify your ID once. Once you are verified, your key shows a countdown and unlocks at check-in. Add it straight to Apple Wallet or Google Wallet.</p>
+        </div>
+        <div class="ledger-col">
+          <span class="ledger-big-num">03</span>
+          <h3>Tap and you're in</h3>
+          <p>Hold your phone near the door reader. Tapd checks the credential and the latch opens. At check-out, the key disappears on its own.</p>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="section alt" id="features">
-  <div class="container">
-    <p class="eyebrow">Platform capabilities</p>
-    <h2 class="big">Everything a hotel needs<br><em>already built in.</em></h2>
-    <div class="feat-grid">
-      <div class="feat"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14h2"/></svg></div><h3>Apple Wallet</h3><p>Room keys go straight into Apple Wallet. Guests tap their iPhone or Apple Watch at the door, with no app to download and nothing to figure out.</p></div>
-      <div class="feat"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div><h3>Google Wallet</h3><p>Android guests get the exact same experience. Google Wallet, same tap, same speed. It doesn't matter which phone your guest carries. Tapd works with both.</p></div>
-      <div class="feat"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="12" r="3.5"/><path d="M11.5 12H21M17 12v3M20 12v2"/></svg></div><h3>Staff master keys</h3><p>Give housekeeping, maintenance, and managers digital keys scoped only to the areas they need. Create your own roles, name your people, and revoke any key instantly.</p></div>
-      <div class="feat"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 15l6-6M7.5 11.5L6 13a3.5 3.5 0 105 5l1.5-1.5M16.5 12.5L18 11a3.5 3.5 0 10-5-5L11.5 7.5"/></svg></div><h3>Connects to your PMS</h3><p>Tapd hooks into your existing booking system, like Cloudbeds, Opera, and Apaleo. When a guest checks in, a key is issued automatically. When they check out, it's gone.</p></div>
-      <div class="feat"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg></div><h3>Full access log</h3><p>Every time a door opens or a key is used, it's recorded live with a timestamp and who used it. You always know who went where and when.</p></div>
-      <div class="feat"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg></div><h3>Kill a key instantly</h3><p>Guest lost their phone? Early check-out? Security concern? Pull up the dashboard and revoke any key in one tap. It stops working immediately, everywhere.</p></div>
-    </div>
-  </div>
-</section>
+  <!-- ═══ WHY BOUTIQUE HOTELS SWITCH ═══ -->
+  <section class="section" id="why-tapd">
+    <div class="container why-spread">
+      <div class="card-specimen">
+        <div class="specimen-label">
+          <span>Legacy Credential</span>
+          <span>Demagnetized</span>
+        </div>
+        <div class="key3d" id="key3d" aria-label="Tapd digital key card. Drag to rotate.">
+          <div class="key3d-card" id="key3d-card">
+            <div class="key3d-face key3d-front">
+              <div class="wallet-pass-top">
+                <span class="gh-mark">GH</span>
+                <span class="wallet-hotel">Grand Hotel</span>
+              </div>
+              <div class="wallet-room">Room 101</div>
+              <div class="wallet-dates">Sep 1 &ndash; Sep 5</div>
+            </div>
+            <div class="key3d-face key3d-back">
+              <div class="mag-stripe"></div>
+              <div class="mag-smudge"></div>
+              <div class="mag-bottom">
+                <div class="mag-name">Grand<br>Hotel</div>
+                <div class="mag-err">Demagnetized</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="key3d-hint">Drag to rotate</div>
+        <div class="spec-figures">
+          <div>
+            <strong>0</strong>
+            <span>Plastic cards needed per stay</span>
+          </div>
+          <div>
+            <strong>1 tap</strong>
+            <span>From phone to open door</span>
+          </div>
+        </div>
+      </div>
 
-<section class="section" id="testimonials">
-  <div class="container">
-    <p class="eyebrow">Early feedback</p>
-    <h2 class="big">Straight from the people<br><em>who run properties.</em></h2>
-    <div class="quotes">
-      <!-- To add another testimonial, copy this whole <figure> block and edit the quote and the name/role. -->
-      <figure class="quote">
-        <blockquote>I love the idea. I'd be willing to implement it.</blockquote>
-        <figcaption><span><b>Manager</b>Inspire Austin</span></figcaption>
-      </figure>
+      <div>
+        <div class="kicker">Why boutique hotels switch</div>
+        <h2 class="section-title" style="margin-bottom: 34px;">The card that stops working the moment it meets your phone.</h2>
+        <div class="why-list">
+          <div class="why-entry">
+            <span class="why-num">01</span>
+            <div>
+              <h3>Your phone kills the key card</h3>
+              <p>Put a hotel key card in the same pocket as your phone and the magnetic stripe wipes itself. Guests end up back at the front desk for a replacement—lost time for everyone.</p>
+            </div>
+          </div>
+          <div class="why-entry">
+            <span class="why-num">02</span>
+            <div>
+              <h3>No more 2am lockouts</h3>
+              <p>A dead card at midnight means a panicked guest and a late-night phone call. With Tapd, the key stays on their phone—the one thing they never leave in the room—until check-out.</p>
+            </div>
+          </div>
+          <div class="why-entry">
+            <span class="why-num">03</span>
+            <div>
+              <h3>No plastic. Full stop.</h3>
+              <p>Every digital key means one less disposable plastic card thrown away. Tapd needs no plastic at all.</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="section" id="contact">
-  <div class="container contact-grid">
-    <div>
-      <p class="eyebrow">Contact sales</p>
-      <h2 class="big">Let's talk about<br><em>your property.</em></h2>
-      <p class="lead">Tapd is designed specifically for independent and boutique hotels. Tell us about your property and we will put together a setup that fits your PMS, your lock hardware, and your team.</p>
-      <ul class="checks">
-        <li>No long-term contracts for pilots</li>
-        <li>We confirm lock compatibility before you commit</li>
-        <li>Hotel dashboard and guest portal included</li>
-      </ul>
+  <!-- ═══ PLATFORM SPECIFICATION SHEET ═══ -->
+  <section class="section plaster" id="features">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="kicker">Platform capabilities</div>
+          <h2 class="section-title">Everything a hotel needs, already built in.</h2>
+        </div>
+        <p class="section-copy">Wallet credentials, PMS automation, staff role keys, and a live audit log inside one operator console.</p>
+      </div>
+
+      <div class="platform-sheet">
+        <div class="sheet-console">
+          <div>
+            <div class="wallet-tabs" role="tablist" aria-label="Wallet preview toggle">
+              <button class="wallet-tab active" type="button" data-wallet="apple" role="tab" aria-selected="true">Apple Wallet</button>
+              <button class="wallet-tab" type="button" data-wallet="google" role="tab" aria-selected="false">Google Wallet</button>
+            </div>
+
+            <div class="wallet-card-live" style="margin-top:20px;">
+              <div class="wallet-card-meta" id="wallet-meta">Apple Wallet · Express Mode</div>
+              <div class="wallet-card-room">Suite 101 · Tapd</div>
+              <div class="wallet-card-sub" id="wallet-sub">Works on iPhone &amp; Apple Watch with zero app required.</div>
+            </div>
+          </div>
+
+          <div class="audit-live" id="audit-live" role="img" aria-label="Animated sample of Tapd's live audit log: door events appear with a time, a result and who or where it happened.">
+            <div class="al-bar"><span class="al-live"><i></i>Live</span><span class="al-title">Audit log</span><span class="al-sample">Sample data</span></div>
+            <div class="al-cols"><span>Time</span><span>Result</span><span>Event</span></div>
+            <div class="al-viewport" id="al-viewport"><div class="al-zoom" id="al-zoom"><div class="al-rows" id="al-rows"></div></div></div>
+            <div class="al-caption" id="al-caption" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="sheet-index">
+          <div class="cap-row">
+            <h3>Apple Wallet</h3>
+            <p>Room keys go straight into Apple Wallet. Guests tap their iPhone or Apple Watch at the door with no app to download.</p>
+          </div>
+          <div class="cap-row">
+            <h3>Google Wallet</h3>
+            <p>Android guests get the exact same experience—Google Wallet, same tap, same tap on any device.</p>
+          </div>
+          <div class="cap-row">
+            <h3>Staff master keys</h3>
+            <p>Give housekeeping, maintenance, and managers digital keys scoped only to the areas they need, and revoke any key instantly.</p>
+          </div>
+          <div class="cap-row">
+            <h3>Connects to your PMS</h3>
+            <p>Hooks into Cloudbeds, Opera, and Apaleo. Keys issue automatically at check-in and deactivate at check-out.</p>
+          </div>
+          <div class="cap-row">
+            <h3>Full access log</h3>
+            <p>Every door open is recorded live with a timestamp and credential owner so you always know who went where and when.</p>
+          </div>
+          <div class="cap-row">
+            <h3>Kill a key instantly</h3>
+            <p>Lost phone or early check-out? Pull up the hotel dashboard and revoke any key in one tap—it stops working immediately.</p>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="form-card">
-      <div id="rate-msg" class="banner warn hidden" role="alert">Too many submissions. Please wait a few minutes before trying again.</div>
-      <div id="form-success" class="success hidden"><h3>Received.</h3><p class="muted">We will be in touch with you shortly.</p></div>
-      <div id="error-summary" class="banner bad hidden" role="alert"></div>
-      <form id="contact-form" novalidate aria-label="Contact sales form">
-        <div class="hp" aria-hidden="true"><label>Do not fill this in if you are human: <input name="bot-field" id="bot-field" tabindex="-1" autocomplete="off"></label></div>
-        <label class="label" for="f-name">Full name <span style="color:var(--accent)">*</span></label>
-        <input class="input" id="f-name" name="name" type="text" autocomplete="name" placeholder="Jane Smith" maxlength="80" aria-required="true">
-        <div class="field-err hidden" id="f-name-error" role="alert"></div>
-        <label class="label" for="f-email">Email <span style="color:var(--accent)">*</span></label>
-        <input class="input" id="f-email" name="email" type="email" autocomplete="email" placeholder="janeboutiqueproperty@gmail.com" maxlength="120" aria-required="true">
-        <div class="field-err hidden" id="f-email-error" role="alert"></div>
-        <label class="label" for="f-hotel">Property name <span style="color:var(--accent)">*</span></label>
-        <input class="input" id="f-hotel" name="hotel" type="text" placeholder="The Grand Boutique Hotel" maxlength="120" aria-required="true">
-        <div class="field-err hidden" id="f-hotel-error" role="alert"></div>
-        <label class="label" for="f-rooms">Number of rooms</label>
-        <select class="input" id="f-rooms" name="rooms">
-          <option value="" selected disabled>Select a range</option>
-          <option value="under-100">&lt; 100 rooms</option>
-          <option value="100-300">100 – 300 rooms</option>
-          <option value="300-500">300 – 500 rooms</option>
-          <option value="500+">500+ rooms</option>
-        </select>
-        <label class="label" for="f-message">Anything else we should know</label>
-        <textarea class="input" id="f-message" name="message" rows="4" placeholder="Current PMS, lock brand, timeline..." maxlength="600"></textarea>
-        <div class="char"><span id="char-count">0</span> / 600</div>
-        <button class="btn primary" id="form-submit" type="submit" style="width:100%;margin-top:18px;height:52px"><span id="btn-label">Send enquiry</span></button>
-        <p class="hint" style="text-align:center">No marketing emails. Your details are only used to respond to this enquiry.</p>
-      </form>
+  </section>
+
+  <!-- ═══ EARLY FEEDBACK ═══ -->
+  <section class="section" id="testimonials">
+    <div class="container">
+      <div class="quote-layout">
+        <div class="kicker" style="padding-top:10px;">Early feedback</div>
+        <figure style="margin:0;">
+          <blockquote>“I love the idea. I'd be willing to implement it.”</blockquote>
+          <figcaption><strong>Manager</strong> Inspire Austin</figcaption>
+        </figure>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <!-- ═══ CONTACT SALES ═══ -->
+  <section class="section plaster" id="contact">
+    <div class="container contact-layout">
+      <div>
+        <div class="kicker">Contact sales</div>
+        <h2 class="section-title" style="margin-bottom: 18px;">Let's talk about your property.</h2>
+        <p class="section-copy">Tapd is designed specifically for independent and boutique hotels. Tell us about your property and we will put together a setup that fits your PMS, your lock hardware, and your team.</p>
+        <ul class="checks">
+          <li>Hotel dashboard and guest portal included</li>
+          <li>Works with your PMS and your door locks</li>
+          <li>Built for independent and boutique hotels</li>
+        </ul>
+      </div>
+
+      <div class="form-box">
+        <div id="rate-msg" class="banner hidden" role="alert">Too many submissions. Please wait a few minutes before trying again.</div>
+        <div id="form-success" class="success hidden">
+          <h3>Received.</h3>
+          <p style="margin:0;color:var(--ink-2);">We will be in touch with you shortly.</p>
+        </div>
+        <div id="error-summary" class="banner hidden" role="alert"></div>
+
+        <form id="contact-form" novalidate aria-label="Contact sales form">
+          <div class="hp" aria-hidden="true">
+            <label>Do not fill this in if you are human: <input name="bot-field" id="bot-field" tabindex="-1" autocomplete="off"></label>
+          </div>
+
+          <label class="label" for="f-name">Full name <span style="color:var(--crimson)">*</span></label>
+          <input class="input" id="f-name" name="name" type="text" autocomplete="name" placeholder="Jane Smith" maxlength="80" aria-required="true">
+          <div class="field-err hidden" id="f-name-error" role="alert"></div>
+
+          <label class="label" for="f-email">Email <span style="color:var(--crimson)">*</span></label>
+          <input class="input" id="f-email" name="email" type="email" autocomplete="email" placeholder="jane@boutiqueproperty.com" maxlength="120" aria-required="true">
+          <div class="field-err hidden" id="f-email-error" role="alert"></div>
+
+          <label class="label" for="f-hotel">Property name <span style="color:var(--crimson)">*</span></label>
+          <input class="input" id="f-hotel" name="hotel" type="text" placeholder="The Grand Boutique Hotel" maxlength="120" aria-required="true">
+          <div class="field-err hidden" id="f-hotel-error" role="alert"></div>
+
+          <label class="label" for="f-rooms">Number of rooms</label>
+          <select class="input" id="f-rooms" name="rooms">
+            <option value="" selected disabled>Select a range</option>
+            <option value="under-100">&lt; 100 rooms</option>
+            <option value="100-300">100 – 300 rooms</option>
+            <option value="300-500">300 – 500 rooms</option>
+            <option value="500+">500+ rooms</option>
+          </select>
+
+          <label class="label" for="f-message">Anything else we should know</label>
+          <textarea class="input" id="f-message" name="message" rows="4" placeholder="Current PMS, lock brand, timeline..." maxlength="600"></textarea>
+          <div class="char"><span id="char-count">0</span> / 600</div>
+
+          <button class="btn btn-solid" id="form-submit" type="submit" style="width:100%;margin-top:18px;height:50px">
+            <span id="btn-label">Send enquiry</span>
+          </button>
+          <p class="hint" style="text-align:center">No marketing emails. Your details are only used to respond to this enquiry.</p>
+        </form>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="foot">
   <div class="container">
     <div class="foot-grid">
-      <div><a class="brand" href="#top"><span class="wordmark">Tapd</span><span class="tag">Access made easy</span></a><p>Digital hotel key platform for independent and boutique properties.</p></div>
+      <div>
+        <a class="brand" href="#top"><img class="brand-logo" src="assets/tapd-logo.png" width="32" height="32" alt=""><span class="wordmark">Tapd</span><span class="tag">Access made easy</span></a>
+        <p>Digital hotel key platform for independent and boutique properties.</p>
+      </div>
       <div class="foot-links">
-        <a href="#contact">Contact Sales</a><a href="#features">Features</a><a href="guest.html">Guest login</a><a href="admin.html">Hotel login</a>
+        <a href="#contact">Contact Sales</a>
+        <a href="#features">Platform</a>
+        <a href="guest.html">Guest login</a>
+        <a href="admin.html">Hotel login</a>
         <a href="mailto:tapdcompany@gmail.com">tapdcompany@gmail.com</a>
       </div>
     </div>
-    <div class="foot-bottom"><span>© Tapd. All rights reserved.</span><span>Built for independent hoteliers.</span></div>
+    <div class="foot-bottom">
+      <span>© Tapd. All rights reserved.</span>
+      <span>Built for independent hoteliers.</span>
+    </div>
   </div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script src="assets/tapd.js"></script>
-<script src="assets/site.js"></script>
+<script src="assets/main.js"></script>
 </body>
 </html>

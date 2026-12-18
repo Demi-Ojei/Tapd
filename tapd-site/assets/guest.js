@@ -11,7 +11,12 @@ var WRAPS_FALLBACK = {
   clay: { name: "Clay", bg: "#8C4A3A", fg: "#F6F1E7", muted: "#EBCFC4", accent: "#F0D9A8" },
   champagne: { name: "Champagne", bg: "#C9A96E", fg: "#1A1F2B", muted: "#4A3F28", accent: "#1A1F2B" },
 };
-function wraps() { return (GS.config && GS.config.wraps) || WRAPS_FALLBACK; }
+var WRAP_IDS = ["midnight", "ivory"]; /* only the original navy and ivory for now */
+function wraps() {
+  var all = (GS.config && GS.config.wraps) || WRAPS_FALLBACK, out = {};
+  WRAP_IDS.forEach(function (id) { if (all[id]) out[id] = all[id]; });
+  return out;
+}
 
 /* ── Small icons ─────────────────────────────────────────────────────────── */
 var ICONS = {
@@ -203,23 +208,31 @@ function wrapVars(card, wrapId) {
   card.style.setProperty("--cmuted", w.muted); card.style.setProperty("--caccent", w.accent);
 }
 function nights(s) { return Math.max(1, Math.round((Date.parse(s.check_out.date + "T00:00:00") - Date.parse(s.check_in.date + "T00:00:00")) / 86400000)); }
+function splitDT(t) { var p = String(t || "").split(" \u00b7 "); return { d: p[0] || "", t: p[1] || "" }; }
+function datesRow(s) {
+  var a = splitDT(s.check_in.text), b = splitDT(s.check_out.text);
+  return h("div", { class: "dates" },
+    h("div", null, h("span", { class: "lab" }, "Check-in"), h("b", null, a.d), h("em", null, a.t)),
+    h("div", null, h("span", { class: "lab" }, "Check-out"), h("b", null, b.d), h("em", null, b.t)));
+}
+function markImg() { return h("img", { class: "kmark", src: "assets/tapd-logo.png", alt: "" }); }
 function lockedCard(s) {
   var c = h("div", { class: "keycard locked", "data-stay-card": s.id },
     h("div", { class: "inner" }, h("div", { class: "keyface" },
-      h("div", { class: "top" }, h("span", null, s.hotel), icon("lock", 20)),
-      h("div", { style: "margin-top:12px" }, h("div", { class: "lab" }, "Room"), h("div", { class: "room" }, "•••")),
-      h("div", { class: "dates" }, h("div", null, h("span", { class: "lab" }, "Check-in"), h("b", null, s.check_in.text)), h("div", null, h("span", { class: "lab" }, "Check-out"), h("b", null, s.check_out.text))))),
-    h("div", { class: "veil" }, icon("lock", 28), h("span", null, "Your key unlocks at check-in"), h("b", { class: "countdown", "data-at": s.available_at }, "")));
+      h("div", { class: "top" }, h("span", null, s.hotel), markImg()),
+      h("div", { class: "roomwrap" }, h("div", { class: "lab" }, "Room"), h("div", { class: "room soon" }, "Assigned at check-in")),
+      datesRow(s), h("div", { class: "sheen" }))),
+    h("div", { class: "veil" }, icon("lock", 22), h("span", null, "Unlocks at check-in"), h("b", { class: "countdown", "data-at": s.available_at }, "")));
   wrapVars(c, s.wrap);
   return c;
 }
 function flipCard(s, tokenInfo) {
   var front = h("div", { class: "keyface front" },
-    h("div", { class: "top" }, h("span", null, s.hotel), icon("lock", 20)),
-    h("div", { style: "margin-top:14px" }, h("div", { class: "lab" }, "Room"), h("div", { class: "room" }, s.room)),
-    h("div", { class: "dates" }, h("div", null, h("span", { class: "lab" }, "Check-in"), h("b", null, s.check_in.text)), h("div", null, h("span", { class: "lab" }, "Check-out"), h("b", null, s.check_out.text))));
+    h("div", { class: "top" }, h("span", null, s.hotel), markImg()),
+    h("div", { class: "roomwrap" }, h("div", { class: "lab" }, "Room"), h("div", { class: "room" }, s.room)),
+    datesRow(s), h("div", { class: "sheen" }));
   var back = h("div", { class: "keyface back" },
-    h("div", { class: "top" }, h("span", null, "Stay details"), h("span", null, "Room " + s.room)),
+    h("div", { class: "top" }, h("span", null, "Stay details"), markImg()),
     h("div", { class: "grid2" },
       h("div", null, h("span", { class: "lab" }, "Guest"), h("b", null, s.guest_name)),
       h("div", null, h("span", { class: "lab" }, "Hotel"), h("b", null, s.hotel)),
@@ -232,6 +245,16 @@ function flipCard(s, tokenInfo) {
   wrapVars(card, s.wrap);
   function flip() { card.classList.toggle("flipped"); flipBtn.textContent = card.classList.contains("flipped") ? "Show front" : "Flip card"; }
   card.addEventListener("click", flip);
+  var inner = card.querySelector(".inner");
+  if (window.matchMedia && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    card.addEventListener("pointermove", function (e) {
+      if (card.classList.contains("flipped")) return;
+      var r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.setProperty("--tx", (-y * 10).toFixed(2) + "deg"); card.style.setProperty("--ty", (x * 12).toFixed(2) + "deg");
+      card.style.setProperty("--sx", (x * 100 + 50).toFixed(1) + "%"); card.classList.add("tilt");
+    });
+    card.addEventListener("pointerleave", function () { card.classList.remove("tilt"); card.style.removeProperty("--tx"); card.style.removeProperty("--ty"); });
+  }
   card.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } });
   var flipBtn = h("button", { class: "btn small", onclick: function (e) { e.stopPropagation(); flip(); } }, "Flip card");
   return { card: card, flipBtn: flipBtn };
@@ -286,8 +309,8 @@ function wrapPicker(s, cardEl) {
   function draw() {
     row.replaceChildren.apply(row, Object.keys(wraps()).map(function (id) {
       var w = wraps()[id];
-      return h("button", { class: "swatch", role: "radio", "aria-checked": String(s.wrap === id), "aria-label": w.name, "data-wrap": id, onclick: async function () {
-        if (s.wrap === id) return;
+      return h("button", { class: "swatch", role: "radio", "aria-checked": String((wraps()[s.wrap] ? s.wrap : "midnight") === id), "aria-label": w.name, "data-wrap": id, onclick: async function () {
+        if ((wraps()[s.wrap] ? s.wrap : "midnight") === id) return;
         try { await gapi("/stays/" + s.id + "/wrap", { method: "PATCH", body: { wrap: id } }); s.wrap = id; wrapVars(cardEl, id); GS.sig = ""; draw(); }
         catch (e) { if (e.message !== "auth") toast(e.message, true); }
       } }, h("i", { style: "background:" + w.bg }), w.name);

@@ -36,7 +36,7 @@ document.getElementById("theme-slot").append(themeSwitch());
 
 
     // Camera: gentle push-in while the door unlocks, then a walk-through into the doorway
-    const base = window.innerWidth <= 560 ? 0.48 : window.innerWidth <= 1080 ? 0.58 : 1;
+    const base = window.innerWidth <= 560 ? Math.min(0.66, Math.max(0.46, (window.innerWidth - 30) / 600)) : window.innerWidth <= 1080 ? 0.58 : 1;
     const walkT = invLerp(0.78, 1.0, currentProgress);
     const camZoom = lerp(0.96, 1.05, easeInOutCubic(invLerp(0, 0.8, currentProgress))) * (base === 1 ? 1 : base / 0.96) * (1 + 5.2 * walkT * walkT * walkT);
     if (corridorStage) {
@@ -261,6 +261,7 @@ function validateForm() {
   if (name.length < 2) { showErr("f-name", "Please enter your full name."); good = false; } else showErr("f-name", "");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 120) { showErr("f-email", "Please enter a valid email address."); good = false; } else showErr("f-email", "");
   if (hotel.length < 2) { showErr("f-hotel", "Please enter your property name."); good = false; } else showErr("f-hotel", "");
+  if (!document.getElementById("f-consent").checked) { showErr("f-consent", "Please tick the box so we can reply to you."); good = false; } else showErr("f-consent", "");
   return good;
 }
 var msgBox = document.getElementById("f-message"), counter = document.getElementById("char-count");
@@ -345,7 +346,7 @@ document.getElementById("contact-form").addEventListener("submit", async functio
 (function(){
   var rowsEl=document.getElementById("al-rows"), zoom=document.getElementById("al-zoom"), vp=document.getElementById("al-viewport"), cap=document.getElementById("al-caption");
   if(!rowsEl||!zoom||!vp||!cap) return;
-  var H=52, MAX=5;
+  var H=window.innerWidth<=560?62:52, MAX=5;
   var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var EV=[
     {r:"granted",room:"Room 101",t:"Guest phone opened door",z:[["time",2.1,"Timestamped to the second"]]},

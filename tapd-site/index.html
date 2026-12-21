@@ -13,6 +13,7 @@
 <script src="assets/theme-init.js"></script>
 </head>
 <body>
+<a class="skip" href="#hero-copy">Skip to content</a>
 <header class="site-header">
   <div class="container nav-row">
     <a class="brand" href="#top" aria-label="Tapd home">
@@ -27,8 +28,6 @@
     </nav>
     <div class="nav-right">
       <div id="theme-slot" class="hide-sm"></div>
-      <a class="nav-portal hide-sm" href="guest.html">Guest login</a>
-      <a class="nav-portal hide-sm" href="admin.html">Hotel login</a>
       <a class="btn btn-solid btn-sm hide-sm" href="#contact">Contact Sales</a>
       <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -41,8 +40,6 @@
       <a href="#why-tapd">Why Tapd</a>
       <a href="#features">Platform</a>
       <a href="#testimonials">Feedback</a>
-      <a href="guest.html">Guest login</a>
-      <a href="admin.html">Hotel login</a>
       <a href="#contact">Contact Sales</a>
     </div>
   </div>
@@ -55,7 +52,7 @@
       <div class="threshold" id="threshold" aria-hidden="true"></div>
       <div class="hero-split">
         <div class="hero-left">
-          <div class="hero-main-copy">
+          <div class="hero-main-copy" id="hero-copy" tabindex="-1">
             <div class="kicker">Apple Wallet &amp; Google Wallet</div>
             <h1 class="hero-headline">Your room key lives in your phone. Not in your wallet.</h1>
             <p class="hero-lead">Digital room keys for boutique hotels. Guests verify once on the web and walk straight to their door—no app download, no desk queues, no demagnetised plastic.</p>
@@ -166,7 +163,7 @@
         <div class="ledger-col">
           <span class="ledger-big-num">01</span>
           <h3>You book a room</h3>
-          <p>The second your reservation is confirmed, Tapd is notified automatically by your PMS. Zero manual entry needed from the front desk.</p>
+          <p>The second your reservation is confirmed, with a connected PMS, Tapd is notified automatically, so the front desk does not have to re-enter it.</p>
         </div>
         <div class="ledger-col">
           <span class="ledger-big-num">02</span>
@@ -225,13 +222,13 @@
 
       <div>
         <div class="kicker">Why boutique hotels switch</div>
-        <h2 class="section-title" style="margin-bottom: 34px;">The card that stops working the moment it meets your phone.</h2>
+        <h2 class="section-title" style="margin-bottom: 34px;">The card that stops working at the worst moment.</h2>
         <div class="why-list">
           <div class="why-entry">
             <span class="why-num">01</span>
             <div>
-              <h3>Your phone kills the key card</h3>
-              <p>Put a hotel key card in the same pocket as your phone and the magnetic stripe wipes itself. Guests end up back at the front desk for a replacement—lost time for everyone.</p>
+              <h3>Magnetic stripes fail</h3>
+              <p>Magnetic stripes wear out and can be wiped by magnets, including the clasps on some phone cases. Guests end up back at the front desk for a replacement—lost time for everyone.</p>
             </div>
           </div>
           <div class="why-entry">
@@ -301,8 +298,8 @@
             <p>Give housekeeping, maintenance, and managers digital keys scoped only to the areas they need, and revoke any key instantly.</p>
           </div>
           <div class="cap-row">
-            <h3>Connects to your PMS</h3>
-            <p>Hooks into Cloudbeds, Opera, and Apaleo. Keys issue automatically at check-in and deactivate at check-out.</p>
+            <h3>PMS integration</h3>
+            <p>Built to connect with property management systems such as Cloudbeds, Opera, and Apaleo, so keys can issue at check-in and end at check-out. Integrations are being built with pilot hotels.</p>
           </div>
           <div class="cap-row">
             <h3>Full access log</h3>
@@ -339,7 +336,7 @@
         <p class="section-copy">Tapd is designed specifically for independent and boutique hotels. Tell us about your property and we will put together a setup that fits your PMS, your lock hardware, and your team.</p>
         <ul class="checks">
           <li>Hotel dashboard and guest portal included</li>
-          <li>Works with your PMS and your door locks</li>
+          <li>Designed around your PMS and your door locks</li>
           <li>Built for independent and boutique hotels</li>
         </ul>
       </div>
@@ -358,15 +355,15 @@
           </div>
 
           <label class="label" for="f-name">Full name <span style="color:var(--crimson)">*</span></label>
-          <input class="input" id="f-name" name="name" type="text" autocomplete="name" placeholder="Jane Smith" maxlength="80" aria-required="true">
+          <input class="input" id="f-name" name="name" type="text" autocomplete="name" aria-describedby="f-name-error" placeholder="Jane Smith" maxlength="80" aria-required="true">
           <div class="field-err hidden" id="f-name-error" role="alert"></div>
 
           <label class="label" for="f-email">Email <span style="color:var(--crimson)">*</span></label>
-          <input class="input" id="f-email" name="email" type="email" autocomplete="email" placeholder="jane@boutiqueproperty.com" maxlength="120" aria-required="true">
+          <input class="input" id="f-email" name="email" type="email" autocomplete="email" aria-describedby="f-email-error" placeholder="jane@boutiqueproperty.com" maxlength="120" aria-required="true">
           <div class="field-err hidden" id="f-email-error" role="alert"></div>
 
           <label class="label" for="f-hotel">Property name <span style="color:var(--crimson)">*</span></label>
-          <input class="input" id="f-hotel" name="hotel" type="text" placeholder="The Grand Boutique Hotel" maxlength="120" aria-required="true">
+          <input class="input" id="f-hotel" name="hotel" type="text" autocomplete="organization" aria-describedby="f-hotel-error" placeholder="The Grand Boutique Hotel" maxlength="120" aria-required="true">
           <div class="field-err hidden" id="f-hotel-error" role="alert"></div>
 
           <label class="label" for="f-rooms">Number of rooms</label>
@@ -381,6 +378,9 @@
           <label class="label" for="f-message">Anything else we should know</label>
           <textarea class="input" id="f-message" name="message" rows="4" placeholder="Current PMS, lock brand, timeline..." maxlength="600"></textarea>
           <div class="char"><span id="char-count">0</span> / 600</div>
+
+          <label class="consent"><input type="checkbox" id="f-consent" name="consent" aria-describedby="f-consent-error" aria-required="true"><span>I agree to the <a href="privacy.html">Privacy Policy</a> and agree that Tapd may email me about this enquiry.</span></label>
+          <div class="field-err hidden" id="f-consent-error" role="alert"></div>
 
           <button class="btn btn-solid" id="form-submit" type="submit" style="width:100%;margin-top:18px;height:50px">
             <span id="btn-label">Send enquiry</span>
@@ -402,15 +402,16 @@
       <div class="foot-links">
         <a href="#contact">Contact Sales</a>
         <a href="#features">Platform</a>
-        <a href="guest.html">Guest login</a>
-        <a href="admin.html">Hotel login</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
         <a href="mailto:tapdcompany@gmail.com">tapdcompany@gmail.com</a>
       </div>
     </div>
     <div class="foot-bottom">
-      <span>© Tapd. All rights reserved.</span>
+      <span>© 2026 Tapd · Austin, Texas, USA</span>
       <span>Built for independent hoteliers.</span>
     </div>
+    <p class="foot-legal">Tapd is in early development. Apple Wallet and Google Wallet passes and property management system integrations are being built with pilot hotels and may not be available at every property. Apple Wallet is a trademark of Apple Inc. Google Wallet is a trademark of Google LLC. Cloudbeds, Opera and Apaleo are trademarks of their respective owners. Tapd is not affiliated with or endorsed by any of them.</p>
   </div>
 </footer>
 

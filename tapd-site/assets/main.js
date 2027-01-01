@@ -346,15 +346,18 @@ document.getElementById("contact-form").addEventListener("submit", async functio
 (function(){
   var rowsEl=document.getElementById("al-rows"), zoom=document.getElementById("al-zoom"), vp=document.getElementById("al-viewport"), cap=document.getElementById("al-caption");
   if(!rowsEl||!zoom||!vp||!cap) return;
-  var H=window.innerWidth<=560?62:52, MAX=5;
+  var scr=document.getElementById("mon-screen"), sc=document.getElementById("mon-scale");
+  function fit(){ if(scr&&sc&&sc.offsetWidth){ sc.style.transform="scale("+(scr.clientWidth/sc.offsetWidth).toFixed(4)+")"; } }
+  fit(); window.addEventListener("resize",fit); if(window.ResizeObserver&&scr){ new ResizeObserver(fit).observe(scr); }
+  var H=52, MAX=5;
   var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var EV=[
-    {r:"granted",room:"Room 101",t:"Guest phone opened door",z:[["time",2.1,"Timestamped to the second"]]},
-    {r:"granted",room:"Linen 2F",t:"Housekeeping unlocked",z:[["text",1.5,"Staff keys tracked by role"]]},
-    {r:"denied",room:"Room 214",t:"Expired key blocked, checked out 11:00 AM",z:[["badge",2.2,"Denied taps flagged instantly"],["text",1.45,"Who, where and why"]]},
-    {r:"info",room:"Front desk",t:"Revoked key for Room 308",z:[["badge",2.2,"Admin actions are logged too"]]},
+    {r:"granted",room:"Room 101",t:"Guest phone opened door",z:[["time",1.6,"Timestamped to the second"]]},
+    {r:"granted",room:"Linen 2F",t:"Housekeeping unlocked",z:[]},
+    {r:"denied",room:"Room 214",t:"Expired key blocked, checked out 11:00 AM",z:[["badge",1.7,"Denied taps flagged instantly"]]},
+    {r:"info",room:"Front desk",t:"Revoked key for Room 308",z:[["badge",1.7,"Admin actions are logged too"]]},
     {r:"granted",room:"Roof Gate",t:"Maintenance opened gate",z:[]},
-    {r:"denied",room:"Room 412",t:"Key not active yet, check-in 3:00 PM",z:[["badge",2.2,"Every attempt on record"]]},
+    {r:"denied",room:"Room 412",t:"Key not active yet, check-in 3:00 PM",z:[]},
     {r:"granted",room:"Room 207",t:"Guest phone opened door",z:[]}
   ];
   var STEP=[193,247,311,156,402,268,219];
@@ -394,19 +397,19 @@ document.getElementById("contact-form").addEventListener("submit", async functio
   if(reduce){ return; }
   if("IntersectionObserver" in window){ new IntersectionObserver(function(en){ visible=en[0].isIntersecting; }).observe(vp); }
   (async function run(){
-    await wait(1200);
+    await wait(2000);
     var k=0;
     while(alive){
       var ev=EV[k%EV.length]; k++;
-      var el=push(ev,true); await wait(1000);
+      var el=push(ev,true); await wait(1700);
       if(ev.z.length){
         el.classList.add("hl");
         for(var z=0;z<ev.z.length;z++){
           zoomOn(el,ev.z[z][0],ev.z[z][1]); cap.textContent=ev.z[z][2]; cap.classList.add("on");
-          await wait(2300);
+          await wait(3800);
         }
-        zoomOut(); cap.classList.remove("on"); await wait(1100); el.classList.remove("hl");
-      } else { await wait(1700); }
+        zoomOut(); cap.classList.remove("on"); await wait(1900); el.classList.remove("hl");
+      } else { await wait(3400); }
     }
   })();
 })();
